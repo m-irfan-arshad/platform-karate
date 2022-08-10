@@ -28,7 +28,7 @@ import java.util.Collections;
 public class GCPDropHL7GetFhir {
 
   private static final String API_ENDPOINT = "https://healthcare.googleapis.com";
- private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
+  private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
   private static final NetHttpTransport HTTP_TRANSPORT = new NetHttpTransport();
 
   public static void fhirResourceSearchGet(String resourceName)
