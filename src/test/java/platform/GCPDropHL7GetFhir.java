@@ -25,13 +25,13 @@ public class GCPDropHL7GetFhir {
 
   @Test
   public void test_FhirResourceSearchGet() throws Exception {
-    snippets.healthcare.fhir.resources.GCPDropHL7GetFhir.fhirResourceSearchGet("projects/medtel-349114/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient");
+    helpers.GCPDropHL7GetFhir.fhirResourceSearchGet("projects/medtel-349114/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient");
   }
 
 
   @Test
   public void test_dropMLLP() throws Exception {
-    snippets.healthcare.fhir.resources.GCPDropHL7GetFhir.dropFileToMLLPAdapter();
+    helpers.GCPDropHL7GetFhir.dropFileToMLLPAdapter();
   }
 
 }
