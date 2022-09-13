@@ -25,7 +25,7 @@ public class GCPDropHL7GetFhir {
 
   @Test
   public void test_FhirResourceSearchGet() throws Exception {
-    helpers.GCPDropHL7GetFhir.fhirResourceSearchGet("projects/medtel-349114/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient");
+    helpers.GCPDropHL7GetFhir.fhirResourceSearchGet("projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient");
   }
 
 

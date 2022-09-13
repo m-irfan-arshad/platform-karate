@@ -311,7 +311,7 @@
           ],
           "name": [
             {
-              "family": "#(dataGenerator.lastName())",
+              "family": "#(dataGen.lastName())",
               "given": [
                 "CATHTHREE"
               ]

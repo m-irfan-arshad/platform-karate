@@ -1,12 +1,15 @@
 function fn() {
   var env = karate.env; // get system property 'karate.env'
+
   karate.log('karate.env system property was:', env);
   if (!env) {
     env = 'dev';
   }
   var config = {
     env: env,
-    myVarName: 'someValue'
+    patientUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient',
+    appointmentUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Appointment'
+
   }
   if (env == 'dev') {
     // customize

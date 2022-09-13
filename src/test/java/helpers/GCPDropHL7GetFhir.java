@@ -69,7 +69,7 @@ public class GCPDropHL7GetFhir {
 
         HttpClient httpClient = HttpClients.createDefault();
 
-        URIBuilder uriBuilder = new URIBuilder("https://us-east4-medtel-349114.cloudfunctions.net/mllp-feeder-function").setParameter("access_token", getAccessToken());
+        URIBuilder uriBuilder = new URIBuilder("https://us-east4-mt-hp-s-dev-b7e1.cloudfunctions.net/mllp-feeder-function").setParameter("access_token", getAccessToken());
 
         StringEntity requestEntity = new StringEntity("{\"fileName\": \"hl7test.rtf\"}");
 
