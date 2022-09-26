@@ -1,0 +1,77 @@
+{
+    "active": true,
+    "address": [
+      {
+        "city": "WALDEN",
+        "country": "US",
+        "line": [
+          "24 LAFAYETTE ROAD"
+        ],
+        "postalCode": "12586",
+        "state": "NY"
+      },
+      {
+        "district": "88"
+      }
+    ],
+    "birthDate": "#(dataGen.dateOfBirth())",
+    "deceasedBoolean": false,
+    "gender": "male",
+    "id": "#(dataGen.fhirUuid())",
+    "identifier": [
+      {
+        "type": {
+          "coding": [
+            {
+              "code": "MRN"
+            }
+          ]
+        },
+        "value": "#(dataGen.returnRandomNumericalString(8))"
+      },
+      {
+        "system": "http://hl7.org/fhir/sid/us-ssn",
+        "type": {
+          "coding": [
+            {
+              "code": "SB",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"          }
+          ]
+        },
+        "value": "#(dataGen.uuid())"
+      },
+      {
+        "type": {
+          "coding": [
+            {
+              "code": "DL",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"          }
+          ]
+        }
+      }
+    ],
+    "maritalStatus": {
+      "coding": [
+        {
+          "code": "O"
+        }
+      ]
+    },
+    "multipleBirthBoolean": false,
+    "name": [
+      {
+        "family": "",
+        "given": [
+            "#(dataGen.firstName())"
+        ]
+      }
+    ],
+    "resourceType": "Patient",
+    "telecom": [
+      {
+        "system": "phone",
+        "use": "home",
+        "value": "(555)638-1149"
+      }
+    ]
+  }

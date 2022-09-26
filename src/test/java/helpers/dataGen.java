@@ -3,6 +3,10 @@ package helpers;
 import com.github.javafaker.Faker;
 import java.util.UUID;
 import java.time.Instant;
+import java.util.Date;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import org.apache.commons.lang3.time.DateUtils;
 
 public class dataGen {
 
@@ -16,12 +20,58 @@ public class dataGen {
         return uuid;
     }
 
+    public static String fhirUuid() {
+        String fhirUuid = UUID.randomUUID().toString();
+        return fhirUuid;
+    }
+
     public static String lastName() {
         Faker faker = new Faker();
         long now = Instant.now().toEpochMilli();
         String add = String.valueOf(now);
-        return faker.name().lastName()+add;
+        return faker.name().lastName() + add;
     }
 
+    public static String dateOfBirth() {
+        Faker faker = new Faker();
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        Date randomDob = faker.date().birthday(60, 100);
+        return dateFormat.format(randomDob);
+    }
+
+    public static String daysAgoDate(int minusDays) {
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+        Date daysAgoDate = DateUtils.addDays(new Date(), -minusDays);
+        String formattedDate = dateFormat.format(daysAgoDate);
+        return formattedDate;
+    }
+
+    public static String ssn() {
+        Faker faker = new Faker();
+        return faker.idNumber().ssnValid();
+    }
+
+    public static String processDateDiffFormat() {
+        Date todaysDate = new Date();
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'00.000000+00:00'");
+        return dateFormat.format(todaysDate);
+    }
+
+    public static String processDate() {
+        Date todaysDate = new Date();
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+        return dateFormat.format(todaysDate);
+    }
+
+    public static String returnRandomNumericalString(int desiredLength) {
+        Faker faker = new Faker();
+        long randomLong = faker.number().randomNumber(desiredLength, true);
+        return String.valueOf(randomLong);
+    }
+
+    public static String apptUuid() {
+        String apptUuid = UUID.randomUUID().toString();
+        return "ServiceRequest/" + apptUuid;
+    }
 
 }

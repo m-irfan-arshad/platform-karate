@@ -1,603 +1,67 @@
 {
-    "resourceType": "Bundle",
-    "type": "batch",
-    "timestamp": "2022-04-29T10:51:50",
-    "identifier": {
-      "value": "8356"
+    "end": "#(dataGen.daysAgoDate(3))",
+    "id": "#(dataGen.uuid())",
+    "meta": {
+        "lastUpdated": "#(dataGen.processDate())",
+        "versionId": "MTY1NTMxNjY3MDExMzUzNDAwMA"
     },
-    "id": "c5d8d126-4eb8-aa47-b9da-da6a0147afc3",
-    "entry": [
-      {
-        "fullUrl": "urn:uuid:bfbd5a50-e907-dd37-9cfc-589cb2b7f21c",
-        "resource": {
-          "resourceType": "MessageHeader",
-          "id": "bfbd5a50-e907-dd37-9cfc-589cb2b7f21c",
-          "source": {
-            "name": "OR_CASE_SCHEDULE",
-            "_endpoint": {
-              "extension": [
+    "participant": [
+        {
+            "status": "tentative",
+            "type": [
                 {
-                  "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                  "valueCode": "unknown"
+                    "coding": [
+                        {
+                            "code": "1.1",
+                            "display": "Primary"
+                        }
+                    ]
                 }
-              ]
-            }
-          },
-          "destination": [
-            {
-              "name": "SPM",
-              "_endpoint": {
-                "extension": [
-                  {
-                    "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                    "valueCode": "unknown"
-                  }
-                ]
-              },
-              "receiver": {
-                "reference": "Organization/a8962fee-dfb2-8d90-b99a-5e3e2f755957"
-              }
-            }
-          ],
-          "meta": {
-            "security": [
-              {
-                "display": "HAND02"
-              }
             ],
-            "tag": [
-              {
-                "code": "T",
-                "system": "http://terminology.hl7.org/CodeSystem/v2-0103"
-              }
-            ]
-          },
-          "eventCoding": {
-            "code": "S12",
-            "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
-            "display": "SIU^S12"
-          },
-          "sender": {
-            "reference": "Organization/a8962fee-dfb2-8d90-b99a-5e3e2f755957"
-          }
-        },
-        "request": {
-          "method": "PUT",
-          "url": "MessageHeader/bfbd5a50-e907-dd37-9cfc-589cb2b7f21c"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:620323bf-671e-e095-26f8-306d4e738738",
-        "resource": {
-          "resourceType": "Provenance",
-          "id": "620323bf-671e-e095-26f8-306d4e738738",
-          "text": {
-            "status": "generated",
-            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><span>Resource bundle generated on 2022-05-06T20:57:02.974Z using Microsoft FHIR Converter.</span><span>Template Version: TEMPLATE_VERSION_PLACEHOLDER.</span><span>Template URL: https://github.com/microsoft/FHIR-Converter/releases/download/vTEMPLATE_VERSION_PLACEHOLDER/Hl7v2DefaultTemplates.tar.gz.</span><span>Root template: SIU_S12.</span></p></div>"
-          },
-          "occurredDateTime": "2022-04-29T10:51:50",
-          "recorded": "2022-04-29T10:51:50",
-          "agent": [
-            {
-              "type": {
-                "coding": [
-                  {
-                    "code": "author",
-                    "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
-                  }
-                ]
-              },
-              "who": {
-                "reference": "Organization/a8962fee-dfb2-8d90-b99a-5e3e2f755957"
-              }
+            "actor": {
+                "reference": "Practitioner/df321e8a-0576-4a48-85ac-87a5b22ba66d",
+                "display": "Dr Adam Careful"
+            },
+            "period": {
+                "start": "#(dataGen.daysAgoDate(4))"
             }
-          ],
-          "activity": {
+        },
+        {
+            "status": "tentative",
+            "type": [
+                {
+                    "coding": [
+                        {
+                            "code": "1.1",
+                            "display": "Location"
+                        }
+                    ]
+                }
+            ],
+            "actor": {
+                "reference": "Location/58217eb2-58d1-4744-b6fc-7f3cf75de0b7",
+                "display": "The Hospital"
+            }
+        },
+        {
+            "status": "tentative",
+            "actor": {
+                "reference": ""
+            }
+        }
+    ],
+    "resourceType": "Appointment",
+    "start": "#(dataGen.daysAgoDate(4))",
+    "status": "booked",
+    "reasonCode": [
+        {
             "coding": [
-              {
-                "display": "SIU^S12^"
-              }
-            ]
-          },
-          "target": [
-            {
-              "reference": "Bundle/c5d8d126-4eb8-aa47-b9da-da6a0147afc3"
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Provenance/620323bf-671e-e095-26f8-306d4e738738"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:a8962fee-dfb2-8d90-b99a-5e3e2f755957",
-        "resource": {
-          "resourceType": "Organization",
-          "id": "a8962fee-dfb2-8d90-b99a-5e3e2f755957",
-          "identifier": [
-            {
-              "value": "TISCH",
-              "system": "http://example.com/v2-to-fhir-converter/Identifier/TISCH"
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Organization/a8962fee-dfb2-8d90-b99a-5e3e2f755957"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:4ac0cd7d-2ee7-f837-18e5-c1445713f6fa",
-        "resource": {
-          "resourceType": "Appointment",
-          "id": "4ac0cd7d-2ee7-f837-18e5-c1445713f6fa",
-          "identifier": [
-            {
-              "value": "2767",
-              "type": {
-                "coding": [
-                  {
-                    "code": "FILL",
-                    "display": "Filler Identifier",
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
-                  }
-                ]
-              }
-            }
-          ],
-          "start": "2022-04-29T11:10:00",
-          "status": "Sch",
-          "supportingInformation": [
-            {
-              "reference": "PractitionerRole/f25f6cb4-cf6d-c1fc-529c-3a90317750bc"
-            }
-          ],
-          "participant": [
-            {
-              "actor": {
-                "reference": "Patient/27cbc4c3-95e6-194a-ab62-2d07dbfbd458"
-              },
-              "status": "accepted"
-            },
-            {
-              "actor": {
-                "reference": "Location/ce692c7c-84ea-4b8f-d3ff-3ec9f0e51bd8"
-              },
-              "status": "tentative"
-            },
-            {
-              "actor": {
-                "reference": "Practitioner/bf0b9fec-b7f0-e253-7671-5fe1ae23dc02"
-              },
-              "type": [
                 {
-                  "coding": [
-                    {
-                      "code": "1.1",
-                      "display": "Primary"
-                    }
-                  ]
+                    "system": "http://snomed.info/sct",
+                    "code": "413095006"
                 }
-              ],
-              "period": {
-                "start": "2022-04-29T11:10:00"
-              },
-              "status": "tentative"
-            },
-            {
-              "type": [
-                {
-                  "coding": [
-                    {
-                      "code": "2.10",
-                      "display": "Anesthesiologist"
-                    }
-                  ]
-                }
-              ],
-              "period": {
-                "start": "2022-04-29T11:10:00"
-              },
-              "status": "tentative"
-            },
-            {
-              "type": [
-                {
-                  "coding": [
-                    {
-                      "code": "2.20",
-                      "display": "CRNA"
-                    }
-                  ]
-                }
-              ],
-              "period": {
-                "start": "2022-04-29T11:10:00"
-              },
-              "status": "tentative"
-            }
-          ],
-          "basedOn": [
-            {
-              "reference": "ServiceRequest/1e03ea4b-0cb0-dc43-a384-5bf274eb86ba"
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Appointment/4ac0cd7d-2ee7-f837-18e5-c1445713f6fa"
+            ],
+            "text": "Clinical Review"
         }
-      },
-      {
-        "fullUrl": "urn:uuid:7a5fc2e9-c8dd-de63-d0c4-6c66e9c9bf01",
-        "resource": {
-          "resourceType": "Practitioner",
-          "id": "7a5fc2e9-c8dd-de63-d0c4-6c66e9c9bf01",
-          "identifier": [
-            {
-              "value": "HAND02"
-            }
-          ],
-          "name": [
-            {
-              "family": "HAN",
-              "given": [
-                "DAMOON"
-              ]
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Practitioner/7a5fc2e9-c8dd-de63-d0c4-6c66e9c9bf01"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:f25f6cb4-cf6d-c1fc-529c-3a90317750bc",
-        "resource": {
-          "resourceType": "PractitionerRole",
-          "id": "f25f6cb4-cf6d-c1fc-529c-3a90317750bc",
-          "code": [
-            {
-              "coding": [
-                {
-                  "code": "EP",
-                  "display": "Entering Provider",
-                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443"
-                }
-              ]
-            }
-          ],
-          "practitioner": {
-            "reference": "Practitioner/7a5fc2e9-c8dd-de63-d0c4-6c66e9c9bf01"
-          }
-        },
-        "request": {
-          "method": "PUT",
-          "url": "PractitionerRole/f25f6cb4-cf6d-c1fc-529c-3a90317750bc"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:27cbc4c3-95e6-194a-ab62-2d07dbfbd458",
-        "resource": {
-          "resourceType": "Patient",
-          "id": "27cbc4c3-95e6-194a-ab62-2d07dbfbd458",
-          "identifier": [
-            {
-              "value": "10064618",
-              "type": {
-                "coding": [
-                  {
-                    "code": "MRN",
-                    "display": "MRN"
-                  }
-                ]
-              },
-              "system": "http://example.com/v2-to-fhir-converter/Identifier/NYU-MRN"
-            },
-            {
-              "value": "345-85-6885",
-              "type": {
-                "coding": [
-                  {
-                    "code": "SB",
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
-                  }
-                ]
-              },
-              "system": "http://hl7.org/fhir/sid/us-ssn"
-            }
-          ],
-          "name": [
-            {
-              "family": "#(dataGen.lastName())",
-              "given": [
-                "CATHTHREE"
-              ]
-            }
-          ],
-          "birthDate": "1983-11-30",
-          "gender": "male",
-          "address": [
-            {
-              "line": [
-                "1 PARK AVE"
-              ],
-              "city": "NEW YORK",
-              "state": "NY",
-              "postalCode": "10016",
-              "country": "US"
-            }
-          ],
-          "telecom": [
-            {
-              "value": "(234)656-8904",
-              "use": "HOME",
-              "system": "phone"
-            }
-          ],
-          "communication": [
-            {
-              "language": {
-                "coding": [
-                  {
-                    "code": "SERBIAN",
-                    "display": "SERBIAN"
-                  }
-                ]
-              },
-              "preferred": true
-            }
-          ],
-          "maritalStatus": {
-            "coding": [
-              {
-                "code": "UNK",
-                "display": "unknown",
-                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"
-              }
-            ]
-          },
-          "deceasedBoolean": false,
-          "extension": [
-            {
-              "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
-              "extension": [
-                {
-                  "url": "ombCategory",
-                  "valueCoding": {
-                    "code": "N",
-                    "display": "N"
-                  }
-                },
-                {
-                  "url": "text",
-                  "valueString": "N"
-                }
-              ]
-            },
-            {
-              "url": "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName",
-              "valueString": "RTDYHDE45"
-            },
-            {
-              "url": "http://hl7.org/fhir/StructureDefinition/patient-religion",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "code": "CATHOLIC",
-                    "display": "CATHOLIC"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Patient/27cbc4c3-95e6-194a-ab62-2d07dbfbd458"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:bf0b9fec-b7f0-e253-7671-5fe1ae23dc02",
-        "resource": {
-          "resourceType": "Practitioner",
-          "id": "bf0b9fec-b7f0-e253-7671-5fe1ae23dc02",
-          "identifier": [
-            {
-              "value": "SLATEJ01",
-              "system": "http://example.com/v2-to-fhir-converter/Identifier/KID",
-              "type": {
-                "coding": [
-                  {
-                    "code": "KID",
-                    "display": "KID"
-                  }
-                ]
-              }
-            }
-          ],
-          "name": [
-            {
-              "family": "SLATER",
-              "given": [
-                "JAMES"
-              ]
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Practitioner/bf0b9fec-b7f0-e253-7671-5fe1ae23dc02"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:d9435d70-7aff-5314-e46f-66e9e69ef8c4",
-        "resource": {
-          "resourceType": "Encounter",
-          "id": "d9435d70-7aff-5314-e46f-66e9e69ef8c4",
-          "class": {
-            "code": "AMB",
-            "display": "ambulatory",
-            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
-          },
-          "status": "in-progress",
-          "participant": [
-            {
-              "type": [
-                {
-                  "coding": [
-                    {
-                      "code": "ADM",
-                      "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
-                    }
-                  ],
-                  "text": "admitter"
-                }
-              ],
-              "individual": {
-                "reference": "Practitioner/bf0b9fec-b7f0-e253-7671-5fe1ae23dc02"
-              }
-            }
-          ],
-          "serviceType": {
-            "coding": [
-              {
-                "code": "Cath"
-              }
-            ]
-          },
-          "identifier": [
-            {
-              "value": "496905630",
-              "type": {
-                "coding": [
-                  {
-                    "code": "VN",
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
-                  }
-                ],
-                "text": "visit number"
-              }
-            },
-            {
-              "value": "496905632"
-            }
-          ],
-          "text": {
-            "status": "generated",
-            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><span>Visit Description: </span></p></div>"
-          },
-          "subject": {
-            "reference": "Patient/27cbc4c3-95e6-194a-ab62-2d07dbfbd458"
-          }
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Encounter/d9435d70-7aff-5314-e46f-66e9e69ef8c4"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:1e03ea4b-0cb0-dc43-a384-5bf274eb86ba",
-        "resource": {
-          "resourceType": "ServiceRequest",
-          "id": "1e03ea4b-0cb0-dc43-a384-5bf274eb86ba",
-          "status": "draft",
-          "intent": "filler-order",
-          "orderDetail": [
-            {
-              "coding": [
-                {
-                  "code": "0"
-                }
-              ]
-            },
-            {
-              "coding": [
-                {
-                  "code": "N/A",
-                  "display": "N/A"
-                }
-              ]
-            }
-          ],
-          "occurrencePeriod": {
-            "start": "2022-04-29T11:10:00"
-          },
-          "code": {
-            "coding": [
-              {
-                "code": "1180936",
-                "display": "CATHETERIZATION LEFT HEART WITH POSSIBLE PERCUTANEOUS CORONARY INTERVENTION"
-              }
-            ]
-          },
-          "subject": {
-            "reference": "Patient/27cbc4c3-95e6-194a-ab62-2d07dbfbd458"
-          },
-          "encounter": {
-            "reference": "Encounter/d9435d70-7aff-5314-e46f-66e9e69ef8c4"
-          },
-          "locationReference": [
-            {
-              "reference": "Location/ce692c7c-84ea-4b8f-d3ff-3ec9f0e51bd8"
-            }
-          ],
-          "performer": [
-            {
-              "reference": "Practitioner/bf0b9fec-b7f0-e253-7671-5fe1ae23dc02"
-            }
-          ]
-        },
-        "request": {
-          "method": "PUT",
-          "url": "ServiceRequest/1e03ea4b-0cb0-dc43-a384-5bf274eb86ba"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:ce692c7c-84ea-4b8f-d3ff-3ec9f0e51bd8",
-        "resource": {
-          "resourceType": "Location",
-          "id": "ce692c7c-84ea-4b8f-d3ff-3ec9f0e51bd8",
-          "name": "TH CATH LAB 1",
-          "mode": "instance",
-          "description": "TH CATH LAB 1--11801",
-          "physicalType": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
-                "code": "ro"
-              }
-            ]
-          }
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Location/ce692c7c-84ea-4b8f-d3ff-3ec9f0e51bd8"
-        }
-      },
-      {
-        "fullUrl": "urn:uuid:bc521628-98d9-8d47-65c2-2037e00ca8ff",
-        "resource": {
-          "resourceType": "Location",
-          "id": "bc521628-98d9-8d47-65c2-2037e00ca8ff",
-          "name": "11801",
-          "mode": "instance",
-          "description": "TH CATH LAB 1--11801",
-          "physicalType": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
-                "code": "si"
-              }
-            ]
-          }
-        },
-        "request": {
-          "method": "PUT",
-          "url": "Location/bc521628-98d9-8d47-65c2-2037e00ca8ff"
-        }
-      }
     ]
-  }
+}
