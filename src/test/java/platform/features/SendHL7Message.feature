@@ -10,13 +10,19 @@ Feature: Send HL7 Message
         * def token2 = GetFhir.getAccessToken()
 
     Scenario: Create Patient Resource, Get Patient ID, Create Appointment Resource, Get Appointment ID
-#First post a randomly created patient resource
         Given url 'https://us-east4-mt-hp-s-dev-b7e1.cloudfunctions.net/mllp-feeder-function'
         And header Content-Type = 'application/json'
-        Then karate.log("MLLP Token:", token)
         And header authorization = 'bearer ' + token
         And request HL7
         And method post
+
+
+        # Then karate.log("Second attempt")
+        # Given url 'https://us-east4-mt-hp-s-dev-b7e1.cloudfunctions.net/mllp-feeder-function'
+        # And header Content-Type = 'application/json'
+        # And header authorization = 'bearer ' + token
+        # And request HL7
+        # And method post
         # And retry until status 200
         # Then status 200
         
