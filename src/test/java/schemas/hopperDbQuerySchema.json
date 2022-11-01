@@ -1,0 +1,27 @@
+{
+    "caseId": "#number",
+    "procedureDate": "#string",
+    "fhirResourceId": "#string",
+    "patientId": "#number",
+    "patients": {
+        "patientId": "#number",
+        "fhirResourceId": "#string",
+        "firstName": "#string",
+        "lastName": "#string",
+        "mrn": "#string",
+        "address": "#string",
+        "mobilePhone": "##string",
+        "homePhone": "#string",
+        "dateOfBirth": "#string",
+        "createTime": "#string",
+        "updateTime": "#string"
+    },
+    "providerName": "#string",
+    "locationName": "#string",
+    "createTime": "#string",
+    "updateTime": "#string",
+    "steps": {
+        "priorAuthorization": "#string",
+        "vendorConfirmation": "#string"
+    }
+}
