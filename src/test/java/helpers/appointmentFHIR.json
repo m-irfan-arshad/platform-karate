@@ -1,5 +1,5 @@
 {
-    "end": "#(dataGen.daysAgoDate(3))",
+    "end": "#(dataGen.daysFromDate(3))",
     "id": "#(dataGen.uuid())",
     "meta": {
         "lastUpdated": "#(dataGen.processDate())",
@@ -23,7 +23,7 @@
                 "display": "Dr Adam Careful"
             },
             "period": {
-                "start": "#(dataGen.daysAgoDate(4))"
+                "start": "#(dataGen.daysFromDate(1))"
             }
         },
         {
@@ -51,7 +51,7 @@
         }
     ],
     "resourceType": "Appointment",
-    "start": "#(dataGen.daysAgoDate(4))",
+    "start": "#(dataGen.daysFromDate(1))",
     "status": "booked",
     "reasonCode": [
         {

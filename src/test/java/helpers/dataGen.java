@@ -46,6 +46,13 @@ public class dataGen {
         return formattedDate;
     }
 
+    public static String daysFromDate(int addDays) {
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+        Date daysFromDate = DateUtils.addDays(new Date(), +addDays);
+        String formattedDate = dateFormat.format(daysFromDate);
+        return formattedDate;
+    }
+
     public static String ssn() {
         Faker faker = new Faker();
         return faker.idNumber().ssnValid();
