@@ -1,12 +1,16 @@
 package helpers;
 
 import com.github.javafaker.Faker;
+
+import java.net.URISyntaxException;
+import java.text.ParseException;
 import java.util.UUID;
 import java.time.Instant;
 import java.util.Date;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import org.apache.commons.lang3.time.DateUtils;
+import org.apache.http.client.utils.URIBuilder;
 
 public class dataGen {
 
@@ -79,6 +83,24 @@ public class dataGen {
     public static String apptUuid() {
         String apptUuid = UUID.randomUUID().toString();
         return "ServiceRequest/" + apptUuid;
+    }
+
+    
+   public static String createHopperAPIRequest(String startDate, String endDate) throws URISyntaxException, ParseException {
+       SimpleDateFormat DateFor =new SimpleDateFormat("yyyy-MM-dd");
+       Date date = DateFor.parse(startDate);
+       Date date2 = DateFor.parse(endDate);
+       String startDateFormatted = DateFor.format(date);
+       String endDateFormatted = DateFor.format(date2);
+        URIBuilder builder = new URIBuilder()
+                .setScheme("http")
+                .setHost("hopper-frontend-6teqjq4trq-uk.a.run.app")
+                .setPath("/api/getCases")
+                .addParameter("dateRangeStart", startDateFormatted)
+                .addParameter("dateRangeEnd", endDateFormatted);
+        String url = builder.toString();
+
+        return url;
     }
 
 }
