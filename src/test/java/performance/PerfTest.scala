@@ -16,7 +16,7 @@ class PerfTest extends Simulation {
 
   setUp(
     createPatientAndAppointment.inject(
-      atOnceUsers(2)
+      atOnceUsers(100)
     ).protocols(protocol)
   )
 
