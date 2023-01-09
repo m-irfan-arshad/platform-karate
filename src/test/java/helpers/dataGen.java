@@ -31,9 +31,9 @@ public class dataGen {
 
     public static String lastName() {
         Faker faker = new Faker();
-        long now = Instant.now().toEpochMilli();
-        String add = String.valueOf(now);
-        return faker.name().lastName() + add;
+      //  long now = Instant.now().toEpochMilli();
+      //   String add = String.valueOf(now);
+        return faker.name().lastName();
     }
 
     public static String dateOfBirth() {
