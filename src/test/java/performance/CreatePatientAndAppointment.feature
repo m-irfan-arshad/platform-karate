@@ -25,7 +25,6 @@ Feature: Create Patient/Appointment, Validate on Healthcare API Only
     And header authorization = 'Bearer ' + token
     And method get
     Then status 200
-    * def patientInfo = response
     * def patientId = response.entry[0].resource.id
     * def appointmentPatientId = "Patient/" + patientId
     * set appointmentFhir.participant[2].actor.reference = appointmentPatientId
@@ -42,7 +41,6 @@ Feature: Create Patient/Appointment, Validate on Healthcare API Only
     And header authorization = 'Bearer ' + token
     And method get
     Then status 200
-    * def appointmentInfo = response
     * def appointmentId = response.entry[0].resource.id
 
     Then karate.log("Patient ID:", patientId)
