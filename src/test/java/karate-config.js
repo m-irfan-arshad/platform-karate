@@ -9,7 +9,10 @@ function fn() {
     env: env,
     patientUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Patient',
     finalPatientUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/finalFhirStore/fhir/Patient',
-    appointmentUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Appointment'
+    appointmentUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Appointment',
+    encounterUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/Encounter',
+    serviceRequestUrl: 'https://healthcare.googleapis.com/v1/projects/mt-hp-s-dev-b7e1/locations/us-east4/datasets/datastore/fhirStores/fhirstore/fhir/ServiceRequest'
+
 
   }
   if (env == 'dev') {
