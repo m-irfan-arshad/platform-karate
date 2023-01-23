@@ -10,11 +10,10 @@ Feature: Create Patient/Appointment Resource, Verify Creation
     * def serviceRequestFhir = read('classpath:helpers/serviceRequestFhir.json')
     * def lastName = dataGen.lastName()
     * set patientFhir.name[0].family = lastName
-    * def lastNameQuery = '?family:exact=' + lastName
     * def appointmentSearchUrlByPatientId = appointmentUrl + '?patient='
     * def encounterSearchUrlByPatientId = encounterUrl + '?patient='
     * def serviceRequestSearchUrlByPatientId = serviceRequestUrl + '?patient='
-    * def patientSearchUrlByLastName = patientUrl + lastNameQuery
+    * def patientSearchUrlByLastName = patientUrl + '?family:exact=' + lastName
 
   Scenario: Create Patient Resource, Get Patient ID, Create Appointment Resource, Get Appointment ID
 # First post a randomly created patient resource
