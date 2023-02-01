@@ -4,6 +4,7 @@ import com.github.javafaker.Faker;
 
 import java.net.URISyntaxException;
 import java.text.ParseException;
+import java.util.Base64;
 import java.util.UUID;
 import java.time.Instant;
 import java.util.Date;
@@ -17,6 +18,13 @@ public class dataGen {
     public static String firstName() {
         Faker faker = new Faker();
         return faker.name().firstName();
+    }
+
+    public static String base64(String test)  {
+        String originalInput = String.valueOf(test);
+        String encodedString = Base64.getEncoder().encodeToString(originalInput.getBytes());
+        return encodedString;
+
     }
 
     public static String uuid() {

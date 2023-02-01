@@ -1,0 +1,10 @@
+MSH|^~\&|CWS|GFCH|||202301181257||SIU^S12|31583|D|2.4|||AL|NE|
+EVN|S12|202301181257||BOOK|BALLISON^Allison^Brian^^^^^^^^^^XX|
+SCH|CH0-B20230118135342140|E0-B20230118134926132|||ANKLTWMR^MR ankle LT w con|BOOK|left ankle|Normal^Scheduled|60|min|202302060800|||||||||BALLISON^Allison^Brian^^^^^^^^^^XX|||||Sch^cancelled^cancelled
+PID|1||M000000127^^^^MR^GFCH~E1-B20230118134947704^^^^PI^GFCH~E00000129^^^^EMR^GFCH~728ACB40-1768-4D43-99DB-E308019A8D54^^^^PT^GFCH||skies^sunny^^^^^L||19980521|F||CA|12345 5th street^^CONRAD^MT^59425||123-456-7891|406-271-2756||S||CH0000000393||||NH|
+PV1|1|O|SPIMAG|||||||||||||||CLI||COM|||||||||||||||||||GFCH||SCH|||202302060800|
+NTE|1||Call ext 3340 to schedule.~Can only be scheduled by MRI department|
+RGS|1||MRI RM1^MRI^MRI Scan
+AIS|1||MRI RM1^MRI Room 1|202302060800|||60|min||Booked|
+AIL|1||SPIMAG^SP Imaging|Outpatient|
+AIP|1|A|1063468015^Armstrong^Patrick^^^^PA^^^^^^NPI|PHY^Physician|
