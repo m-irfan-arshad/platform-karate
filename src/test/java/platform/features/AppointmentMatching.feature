@@ -1,4 +1,4 @@
-Feature: Create Patient/Appointment Resource, Verify Creation
+Feature: Test Appointment Matching Criteria
 
   Background: Set up
     * def GetFhir = Java.type('helpers.GCPDropHL7GetFhir')
