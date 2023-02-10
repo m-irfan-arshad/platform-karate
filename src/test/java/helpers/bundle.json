@@ -1,0 +1,301 @@
+{
+  "entry": [
+    {
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/b57695f8-0fdc-4049-85dc-f0078e0f4432"
+      },
+      "resource": {
+        "encounter": {
+          "reference": "Encounter/7bc8b9a7-0d30-420b-aaf9-af9031e28432"
+        },
+        "id": "b57695f8-0fdc-4049-85dc-f0078e0f4432",
+        "identifier": [
+          {
+            "assigner": {
+              "reference": "Organization/9ccecb18-4c16-4012-aa88-c42a20974148"
+            },
+            "period": {
+              "start": "2022-06-03T15:12:13+06:00"
+            },
+            "system": "Medtel.com",
+            "type": {
+              "text": "SIU"
+            },
+            "use": "official",
+            "value": "https://storage.cloud.google.com/mirth-hl7/8957.json"
+          }
+        ],
+        "intent": "filler-order",
+        "meta": {},
+        "resourceType": "ServiceRequest",
+        "status": "draft",
+        "subject": {
+          "reference": "Patient/3f7994b1-1977-47bf-9d1d-1985f74d6432"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/7bc8b9a7-0d30-420b-aaf9-af9031e28432"
+      },
+      "resource": {
+        "class": {
+          "code": "AMB",
+          "display": "ambulatory",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "version": "v1"
+        },
+        "id": "7bc8b9a7-0d30-420b-aaf9-af9031e28432",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "VN",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ],
+              "text": "visit number"
+            },
+            "value": "496909956"
+          },
+          {
+            "value": "496909999"
+          },
+          {
+            "assigner": {
+              "reference": "Organization/9ccecb18-4c16-4012-aa88-c42a20974148"
+            },
+            "period": {
+              "start": "2022-06-03T15:12:13+06:00"
+            },
+            "system": "Medtel.com",
+            "type": {
+              "text": "SIU"
+            },
+            "use": "official",
+            "value": "https://storage.cloud.google.com/mirth-hl7/8957.json"
+          }
+        ],
+        "meta": {},
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/433fac25-c253-4089-98c6-91e90e14ded1"
+            },
+            "type": [
+              {
+                "coding": [
+                  {
+                    "code": "ADM",
+                    "display": "admitter",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "resourceType": "Encounter",
+        "status": "in-progress",
+        "subject": {
+          "reference": "Patient/3f7994b1-1977-47bf-9d1d-1985f74d6432"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Patient/3f7994b1-1977-47bf-9d1d-1985f74d6432"
+      },
+      "resource": {
+        "active": true,
+        "address": [
+          {
+            "city": "RAHWAY",
+            "country": "US",
+            "line": [
+              "8974 WYATT ROAD"
+            ],
+            "postalCode": "07065",
+            "state": "NJ"
+          },
+          {
+            "district": "88"
+          }
+        ],
+        "birthDate": "2022-06-03",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "code": "ENGLISH"
+                }
+              ]
+            }
+          }
+        ],
+        "deceasedBoolean": false,
+        "gender": "male",
+        "id": "3f7994b1-1977-47bf-9d1d-1985f74d6432",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "MRN"
+                }
+              ]
+            },
+            "value": "#(dataGen.returnRandomNumericalString(8))"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/us-ssn",
+            "type": {
+              "coding": [
+                {
+                  "code": "SB",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            },
+            "value": "#(dataGen.ssn())"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "DL",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            }
+          },
+          {
+            "assigner": {
+              "reference": "Organization/9ccecb18-4c16-4012-aa88-c42a20974148"
+            },
+            "period": {
+              "start": "2022-06-03T15:12:13+06:00"
+            },
+            "system": "Medtel.com",
+            "type": {
+              "text": "SIU"
+            },
+            "use": "official",
+            "value": "https://storage.cloud.google.com/mirth-hl7/8957.json"
+          }
+        ],
+        "maritalStatus": {
+          "coding": [
+            {
+              "code": "O"
+            }
+          ]
+        },
+        "meta": {},
+        "multipleBirthBoolean": false,
+        "name": [
+          {
+            "family": "john",
+            "given": [
+              "#(dataGen.firstName())"
+            ]
+          }
+        ],
+        "resourceType": "Patient",
+        "telecom": [
+          {
+            "system": "phone",
+            "use": "home",
+            "value": "(555)638-1149"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/f95388ae-9184-4737-a3a9-ba5b3b15d432"
+      },
+      "resource": {
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/b57695f8-0fdc-4049-85dc-f0078e0f4432"
+          }
+        ],
+        "end": "#(dataGen.daysFromDate(5))",
+        "id": "f95388ae-9184-4737-a3a9-ba5b3b15d432",
+        "identifier": [
+          {
+            "assigner": {
+              "reference": "Organization/9ccecb18-4c16-4012-aa88-c42a20974148"
+            },
+            "period": {
+              "start": "2022-06-03T15:12:13+06:00"
+            },
+            "system": "Medtel.com",
+            "type": {
+              "text": "SIU"
+            },
+            "use": "official",
+            "value": "https://storage.cloud.google.com/mirth-hl7/8957.json"
+          }
+        ],
+        "meta": {},
+        "participant": [
+          {
+            "actor": {
+              "reference": "Practitioner/df321e8a-0576-4a48-85ac-87a5b22ba66d",
+              "display": "Dr Adam Careful"
+            },
+            "period": {
+              "start": "#(dataGen.daysFromDate(2))"
+            },
+            "status": "tentative"
+          },
+          {
+            "actor": {
+              "reference": "Location/58217eb2-58d1-4744-b6fc-7f3cf75de0b7"
+            },
+            "status": "tentative"
+          },
+          {
+            "actor": {
+              "reference": "Patient/3f7994b1-1977-47bf-9d1d-1985f74d6432"
+            },
+            "status": "accepted"
+          }
+        ],
+        "resourceType": "Appointment",
+        "start": "#(dataGen.daysFromDate(2))",
+        "status": "booked"
+      }
+    }
+  ],
+  "id": "49260bfb-6b65-45b8-acfa-bb7e4421d105",
+  "identifier": {
+    "assigner": {
+      "reference": "Organization/9ccecb18-4c16-4012-aa88-c42a20974148"
+    },
+    "period": {
+      "start": "2022-06-03T15:12:13+06:00"
+    },
+    "system": "Medtel.com",
+    "type": {
+      "text": "SIU"
+    },
+    "use": "official",
+    "value": "Automation Testing"
+  },
+  "meta": {
+    "lastUpdated": "2023-02-08T13:06:32.535111-05:00",
+    "versionId": "MTY3NTg3OTU5MjUzNTExMTAwMA"
+  },
+  "resourceType": "Bundle",
+  "timestamp": "2022-06-03T15:12:13.366300Z",
+  "type": "transaction"
+}
