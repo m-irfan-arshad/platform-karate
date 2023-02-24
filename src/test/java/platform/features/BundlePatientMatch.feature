@@ -42,7 +42,6 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[2].resource.name[0].given[0] = firstName
     * def patientSearchUrlByName = finalPatientUrl + '?family:exact=' + lastName + '&given=' + firstName
 
-
   Scenario: Create 2 bundles, same resources, verify patient resource matches
 
     Given url bundleUrl
@@ -129,6 +128,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId1 = response.entry[0].resource.id
 
     Given url patientSearchUrlByName2
     And header Content-Type = 'application/json; charset=utf-8'
@@ -136,6 +136,8 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId2 = response.entry[0].resource.id
+    Then match retrievedPatientId2 != retrievedPatientId1
 
   Scenario: Different first name, verify 2 created
 
@@ -177,6 +179,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId1 = response.entry[0].resource.id
 
     Given url patientSearchUrlByName2
     And header Content-Type = 'application/json; charset=utf-8'
@@ -184,6 +187,8 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId2 = response.entry[0].resource.id
+    Then match retrievedPatientId2 != retrievedPatientId1
 
   Scenario: Different SSN, verify 2 created
 
