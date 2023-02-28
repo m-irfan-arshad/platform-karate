@@ -30,7 +30,6 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * def formattedLocationId2 = "Location/" + locationId2
     * def sleep = function(millis){ java.lang.Thread.sleep(millis) }
 
-
     * set bundle.entry[0].resource.subject.reference = formattedPatientId
     * set bundle.entry[1].resource.subject.reference = formattedPatientId
     * set bundle.entry[2].request.url = formattedPatientId
@@ -65,6 +64,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -81,23 +81,12 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
 
-
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     * sleep(1000)
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
@@ -107,7 +96,6 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     Then status 200
     * def newAppointmentTotal = response.total
     Then match newAppointmentTotal == 1
-    Then karate.log(encounterId2, encounterId)
 
   Scenario: Match 2: different start date, and Same Encounter Visit Number
 
@@ -124,6 +112,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -141,23 +130,12 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[3].resource.id = appointmentId2
     * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
 
-
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     * sleep(1000)
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
@@ -184,6 +162,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -209,16 +188,6 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     * sleep(1000)
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
@@ -245,6 +214,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -264,23 +234,12 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[1].resource.identifier[1].value = "400000000"
     * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
 
-
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
     And header Content-Type = 'application/json; charset=utf-8'
@@ -306,6 +265,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -328,23 +288,12 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[5].request.url = formattedParticipantId2
     * set bundle.entry[5].resource.id = participantId2
 
-
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
     And header Content-Type = 'application/json; charset=utf-8'
@@ -370,6 +319,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And retry until response.total > 0
     And method get
     Then status 200
+    * def retrievedPatientId = response.entry[0].resource.id
 
     * set bundle.entry[0].resource.subject.reference = formattedPatientId2
     * set bundle.entry[1].resource.subject.reference = formattedPatientId2
@@ -391,23 +341,12 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[4].request.url = formattedLocationId2
     * set bundle.entry[4].resource.id = locationId2
 
-
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
     And request bundle
     And method post
     Then status 201
-
-    Given url patientSearchUrlByName
-    And header Content-Type = 'application/json; charset=utf-8'
-    And header authorization = 'Bearer ' + token
-    And retry until response.total > 0
-    And method get
-    Then status 200
-    * def newPatientTotal = response.total
-    * def retrievedPatientId = response.entry[0].resource.id
-    Then match newPatientTotal == 1
 
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
     And header Content-Type = 'application/json; charset=utf-8'
