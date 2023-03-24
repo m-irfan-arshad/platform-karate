@@ -1,4 +1,4 @@
-Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/ServiceReq Resources
+Feature: Test Appointment Matching via a Bundle with Patient/Appointment/Encounter/ServiceReq/Part/Org/Location Resources
 
   Background: Set up
     * def GetFhir = Java.type('helpers.GCPDropHL7GetFhir')
@@ -24,9 +24,13 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * def appointmentId2 = dataGen.uuid()
     * def formattedAppointmentId = "Appointment/" + appointmentId
     * def formattedAppointmentId2 = "Appointment/" + appointmentId2
+    * def participantId = dataGen.uuid()
     * def participantId2 = dataGen.uuid()
+    * def formattedParticipantId = "Practitioner/" + participantId
     * def formattedParticipantId2 = "Practitioner/" + participantId2
+    * def locationId = dataGen.uuid()
     * def locationId2 = dataGen.uuid()
+    * def formattedLocationId = "Location/" + locationId
     * def formattedLocationId2 = "Location/" + locationId2
     * def sleep = function(millis){ java.lang.Thread.sleep(millis) }
 
@@ -44,6 +48,13 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId
     * set bundle.entry[3].request.url = formattedAppointmentId
     * set bundle.entry[3].resource.id = appointmentId
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId
+    * set bundle.entry[5].request.url = formattedParticipantId
+    * set bundle.entry[5].resource.id = participantId
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId
+    * set bundle.entry[4].request.url = formattedLocationId
+    * set bundle.entry[4].resource.id = locationId
     * set bundle.entry[2].resource.name[0].family = lastName
     * set bundle.entry[2].resource.name[0].given[0] = firstName
     * def patientSearchUrlByName = finalPatientUrl + '?family:exact=' + lastName + '&given=' + firstName
@@ -80,6 +91,13 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
+    * set bundle.entry[5].request.url = formattedParticipantId2
+    * set bundle.entry[5].resource.id = participantId2
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
+    * set bundle.entry[4].request.url = formattedLocationId2
+    * set bundle.entry[4].resource.id = locationId2
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -129,6 +147,13 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
     * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
+    * set bundle.entry[5].request.url = formattedParticipantId2
+    * set bundle.entry[5].resource.id = participantId2
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
+    * set bundle.entry[4].request.url = formattedLocationId2
+    * set bundle.entry[4].resource.id = locationId2
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -178,6 +203,13 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
+    * set bundle.entry[5].request.url = formattedParticipantId2
+    * set bundle.entry[5].resource.id = participantId2
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
+    * set bundle.entry[4].request.url = formattedLocationId2
+    * set bundle.entry[4].resource.id = locationId2
     * set bundle.entry[1].resource.identifier[0].value = "400000000"
     * set bundle.entry[1].resource.identifier[1].value = "400000000"
 
@@ -188,8 +220,8 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     And request bundle
     And method post
     Then status 201
-
     * sleep(1000)
+
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
@@ -230,9 +262,17 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
+    * set bundle.entry[5].request.url = formattedParticipantId2
+    * set bundle.entry[5].resource.id = participantId2
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
+    * set bundle.entry[4].request.url = formattedLocationId2
+    * set bundle.entry[4].resource.id = locationId2
+    * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
     * set bundle.entry[1].resource.identifier[0].value = "400000000"
     * set bundle.entry[1].resource.identifier[1].value = "400000000"
-    * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
+
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -250,7 +290,7 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * def newAppointmentTotal = response.total
     Then match newAppointmentTotal == 2
 
-  Scenario: No Match 2: Different Encounter Visit Number, and different practitioner ID in appt
+  Scenario: No Match 2: Different Encounter Visit Number, and different practitioner info in appt
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -281,12 +321,17 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
-    * set bundle.entry[1].resource.identifier[0].value = "400000000"
-    * set bundle.entry[1].resource.identifier[1].value = "400000000"
     * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
     * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
     * set bundle.entry[5].request.url = formattedParticipantId2
     * set bundle.entry[5].resource.id = participantId2
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
+    * set bundle.entry[4].request.url = formattedLocationId2
+    * set bundle.entry[4].resource.id = locationId2
+    * set bundle.entry[5].resource.identifier[0].value = "1205008001"
+    * set bundle.entry[1].resource.identifier[0].value = "400000000"
+    * set bundle.entry[1].resource.identifier[1].value = "400000000"
+
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -335,11 +380,16 @@ Feature: Test Patient Matching via a Bundle with Patient/Appointment/Encounter/S
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
     * set bundle.entry[3].request.url = formattedAppointmentId2
     * set bundle.entry[3].resource.id = appointmentId2
-    * set bundle.entry[1].resource.identifier[0].value = "400000000"
-    * set bundle.entry[1].resource.identifier[1].value = "400000000"
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
+    * set bundle.entry[5].request.url = formattedParticipantId2
+    * set bundle.entry[5].resource.id = participantId2
     * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
     * set bundle.entry[4].request.url = formattedLocationId2
     * set bundle.entry[4].resource.id = locationId2
+    * set bundle.entry[4].resource.name = "SCDHRT"
+    * set bundle.entry[1].resource.identifier[0].value = "400000000"
+    * set bundle.entry[1].resource.identifier[1].value = "400000000"
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
