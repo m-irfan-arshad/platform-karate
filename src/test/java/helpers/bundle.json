@@ -6,6 +6,14 @@
         "url": "ServiceRequest/b57695f8-0fdc-4049-85dc-f0078e0f4432"
       },
       "resource": {
+        "code": {
+          "coding": [
+            {
+              "code": "SUR.GFH.WMPT01",
+              "display": "Warmer Unit,OR 1 H sn171259530"
+            }
+          ]
+        },
         "encounter": {
           "reference": "Encounter/7bc8b9a7-0d30-420b-aaf9-af9031e28432"
         },
@@ -300,6 +308,7 @@
         ],
         "meta": {},
         "mode": "instance",
+        "name": "GFHSUR",
         "physicalType": {
           "coding": [
             {
@@ -327,7 +336,7 @@
                 }
               ]
             },
-            "value": "1295998771"
+            "value": "1295998001"
           },
           {
             "assigner": {

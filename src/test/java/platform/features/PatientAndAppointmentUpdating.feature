@@ -24,9 +24,13 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * def appointmentId2 = dataGen.uuid()
     * def formattedAppointmentId = "Appointment/" + appointmentId
     * def formattedAppointmentId2 = "Appointment/" + appointmentId2
+    * def participantId = dataGen.uuid()
     * def participantId2 = dataGen.uuid()
+    * def formattedParticipantId = "Practitioner/" + participantId
     * def formattedParticipantId2 = "Practitioner/" + participantId2
+    * def locationId = dataGen.uuid()
     * def locationId2 = dataGen.uuid()
+    * def formattedLocationId = "Location/" + locationId
     * def formattedLocationId2 = "Location/" + locationId2
     * def sleep = function(millis){ java.lang.Thread.sleep(millis) }
 
@@ -45,6 +49,13 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId
     * set bundle.entry[3].request.url = formattedAppointmentId
     * set bundle.entry[3].resource.id = appointmentId
+    * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId
+    * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId
+    * set bundle.entry[5].request.url = formattedParticipantId
+    * set bundle.entry[5].resource.id = participantId
+    * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId
+    * set bundle.entry[4].request.url = formattedLocationId
+    * set bundle.entry[4].resource.id = locationId
     * set bundle.entry[2].resource.name[0].family = lastName
     * set bundle.entry[2].resource.name[0].given[0] = firstName
     * def patientSearchUrlByName = finalPatientUrl + '?family:exact=' + lastName + '&given=' + firstName
@@ -90,7 +101,7 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * def retrievedPatientId2 = response.entry[0].resource.id
     Then match retrievedPatientId2 == retrievedPatientId
 
-  Scenario: Appointment Update 1: 2nd Bundle has same ID, encounter number is different, verify that it changes the practitioner ID && location ID && appointment start date of the appt resource without creating a new one
+  Scenario: Appointment Update 1: 2nd Bundle has same appointment ID, encounter number/practitioner/location/start date are all different, verify that it updates all 4 without creating a new appointment
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -119,9 +130,6 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * set bundle.entry[1].request.url = formattedEncounterId2
     * set bundle.entry[1].resource.id = encounterId2
     * set bundle.entry[0].resource.encounter.reference = formattedEncounterId2
-    * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
-    * set bundle.entry[1].resource.identifier[0].value = "400000000"
-    * set bundle.entry[1].resource.identifier[1].value = "400000000"
     * set bundle.entry[1].resource.participant[0].individual.reference = formattedParticipantId2
     * set bundle.entry[3].resource.participant[0].actor.reference = formattedParticipantId2
     * set bundle.entry[5].request.url = formattedParticipantId2
@@ -129,6 +137,12 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
     * set bundle.entry[4].request.url = formattedLocationId2
     * set bundle.entry[4].resource.id = locationId2
+    * set bundle.entry[5].resource.identifier[0].value = "1205008001"
+    * set bundle.entry[4].resource.name = "SCDHRT"
+    * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
+    * set bundle.entry[1].resource.identifier[0].value = "400000000"
+    * set bundle.entry[1].resource.identifier[1].value = "400000000"
+
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -136,8 +150,8 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     And request bundle
     And method post
     Then status 201
-
     * sleep(1000)
+
     Given url appointmentSearchUrlByPatientId + retrievedPatientId
     And header Content-Type = 'application/json; charset=utf-8'
     And header authorization = 'Bearer ' + token
@@ -146,7 +160,7 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * def newAppointmentTotal = response.total
     Then match newAppointmentTotal == 1
 
-  Scenario: Appointment Update 1: 2nd Bundle has different ID, encounter number is same, verify that it changes the practitioner ID && location ID && appointment start date of the appt resource without creating a new one
+  Scenario: Appointment Update 2: 2nd Bundle has different ID, encounter number is same, verify that it changes the practitioner ID && location ID && appointment start date of the appt resource without creating a new one
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
@@ -185,6 +199,9 @@ Feature: Match/Update/Verify Changes to Patient Resource, and then Appt Resource
     * set bundle.entry[3].resource.participant[1].actor.reference = formattedLocationId2
     * set bundle.entry[4].request.url = formattedLocationId2
     * set bundle.entry[4].resource.id = locationId2
+    * set bundle.entry[5].resource.identifier[0].value = "1205008001"
+    * set bundle.entry[4].resource.name = "SCDHRT"
+    * set bundle.entry[3].resource.start = dataGen.daysFromDate(4)
 
     Given url bundleUrl
     And header Content-Type = 'application/json; charset=utf-8'
